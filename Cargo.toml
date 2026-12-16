@@ -1,0 +1,11 @@
+[package]
+name = "cfguard"
+version = "0.1.0"
+edition = "2021"
+authors = ["Athina Kanellatou"]
+description = "Streaming cfDNA SNV feature extraction with reproducible regression benchmarks"
+license = "MIT"
+
+[profile.release]
+lto = true
+codegen-units = 1

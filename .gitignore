@@ -1,0 +1,7 @@
+/target/
+/work/
+/build/
+.nextflow*
+__pycache__/
+*.bam
+*.bai

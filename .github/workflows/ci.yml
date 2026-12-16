@@ -1,0 +1,49 @@
+name: Feature regression checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+env:
+  NXF_VER: 25.10.2
+permissions:
+  contents: read
+jobs:
+  correctness-and-workflow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install pinned dependencies
+        run: |
+          rustup toolchain install 1.85.0 --profile minimal --component rustfmt --component clippy
+          python -m pip install -r requirements.txt
+      - name: Format and lint
+        run: |
+          cargo fmt --check
+          cargo clippy --locked -- -D warnings
+      - name: Check expected features and failure behavior
+        run: make test
+      - name: Install Nextflow from its official distribution
+        run: |
+          curl -fsSL https://get.nextflow.io -o /tmp/nextflow
+          chmod +x /tmp/nextflow
+          sudo mv /tmp/nextflow /usr/local/bin/nextflow
+      - name: Execute the Nextflow graph
+        run: make workflow
+      - name: Save correctness and descriptive performance evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: regression-evidence
+          path: |
+            build/nextflow-results/
+            build/trace.tsv
+            build/execution.html
+            build/timeline.html

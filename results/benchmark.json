@@ -1,0 +1,76 @@
+{
+  "scope": "Normalized TSV feature aggregation only; excludes BAM conversion, sequencing and genotype inference.",
+  "observations": 1000000,
+  "input_bytes": 42999825,
+  "input_sha256": "3b7842ea59a579371fe79c01d5d58d37aef3e29ae4871e0a5b038e2a68f371d0",
+  "repeats": 7,
+  "warmup_per_engine": 1,
+  "order_seed": 42,
+  "seconds": {
+    "python": [
+      1.122628031000204,
+      1.081074628999886,
+      1.2505831489997945,
+      1.0541731750008694,
+      1.250380339000003,
+      1.1764780000003157,
+      1.2483474370001204
+    ],
+    "rust": [
+      0.23231695699996635,
+      0.24315953299992543,
+      0.2822030929992252,
+      0.3090310200004751,
+      0.265316530999371,
+      0.23581836399989697,
+      0.2348490069998661
+    ]
+  },
+  "median_seconds": {
+    "python": 1.1764780000003157,
+    "rust": 0.24315953299992543
+  },
+  "agreement": {
+    "passed": true,
+    "sites": 400,
+    "missing": [],
+    "extra": [],
+    "changed": []
+  },
+  "simulation_oracle": {
+    "passed": true,
+    "sites": 400,
+    "missing": [],
+    "extra": [],
+    "changed": []
+  },
+  "strata": [
+    {
+      "fetal_fraction": 0.04,
+      "sites": 100,
+      "matched": 100
+    },
+    {
+      "fetal_fraction": 0.08,
+      "sites": 100,
+      "matched": 100
+    },
+    {
+      "fetal_fraction": 0.12,
+      "sites": 100,
+      "matched": 100
+    },
+    {
+      "fetal_fraction": 0.2,
+      "sites": 100,
+      "matched": 100
+    }
+  ],
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "processor": "",
+    "python": "3.12.16",
+    "rust": "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+  },
+  "speedup": 4.838296839469076
+}
